@@ -1,0 +1,137 @@
+.sheet {
+    max-width: 90rem;
+    margin: var(--space-5) auto;
+    padding: var(--space-5);
+    background: var(--primary-back-color);
+    border: 1px solid var(--thick-lines);
+    }
+
+    .sheet h1 {
+    margin: 0 0 var(--space-5);
+    font-size: 2rem;
+    font-weight: 600;
+    border-bottom: 2px solid var(--primary-text-color);
+    padding-bottom: var(--space-3);
+    }
+
+    .section-title {
+    margin: var(--space-5) 0 var(--space-3);
+    font-size: 1.3rem;
+    font-weight: 600;
+    border-bottom: 1px solid var(--primary-text-color);
+    padding-bottom: var(--space-2);
+    }
+
+    .params {
+    display: grid;
+    grid-template-columns: 14rem 5rem 9rem 4rem;
+    gap: var(--space-3);
+    align-items: center;
+    }
+
+    .params input {
+    width: 100%;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid var(--thick-lines);
+    border-radius: 0;
+    background: var(--graphics-color);
+    color: var(--primary-text-color);
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+    font-size: 1.2rem;
+    text-align: right;
+    }
+
+    .symbol,
+    .unit {
+    color: var(--secondary-text-color);
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 0.9rem;
+}
+.columns {
+    display: flex;
+    gap: var(--space-5);
+    align-items: flex-start;
+}
+
+.left {
+    flex: 1;
+}
+
+.right {
+    width: 24rem;
+    flex-shrink: 0;
+}
+.sheet-foot {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin-top: var(--space-5);
+    padding-top: var(--space-3);
+    border-top: 2px solid var(--primary-text-color);
+    color: var(--secondary-text-color);
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 0.85rem;
+}
+/*контейнера для свернутых секций*/
+.folded {
+    margin-top: var(--space-3);
+    padding: var(--space-3);
+    border: 1px solid var(--thin-lines);
+    background: var(--graphics-color);
+}
+
+.folded summary {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    list-style: none;
+}
+
+.folded summary::-webkit-details-marker {
+    display: none;
+}
+
+/* заголовок и подпись друг под другом */
+.folded-head {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.folded-title {
+    font-weight: 600;
+}
+
+.folded-note {
+    color: var(--secondary-text-color);
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 0.85rem;
+}
+
+/* надпись на «кнопке» приходит из CSS и зависит от того, раскрыта ли секция */
+.folded-toggle {
+    flex-shrink: 0;
+    padding: 0.7rem 1.2rem;
+    border: 1px solid var(--primary-text-color);
+    color: var(--primary-text-color);
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 0.85rem;
+}
+
+.folded-toggle::after {
+    content: "раскрыть";
+}
+
+.folded[open] .folded-toggle::after {
+    content: "свернуть";
+}
+
+/* содержимое раскрытой секции */
+.folded-body {
+    margin-top: var(--space-3);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--thin-lines);
+}
