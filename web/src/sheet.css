@@ -6,7 +6,7 @@
     border: 1px solid var(--thick-lines);
     }
 
-    .sheet h1 {
+.sheet h1 {
     margin: 0 0 var(--space-5);
     font-size: 2rem;
     font-weight: 600;
@@ -14,7 +14,7 @@
     padding-bottom: var(--space-3);
     }
 
-    .section-title {
+.section-title {
     margin: var(--space-5) 0 var(--space-3);
     font-size: 1.3rem;
     font-weight: 600;
@@ -22,14 +22,14 @@
     padding-bottom: var(--space-2);
     }
 
-    .params {
+.params {
     display: grid;
     grid-template-columns: 14rem 5rem 9rem 4rem;
     gap: var(--space-3);
     align-items: center;
     }
 
-    .params input {
+.params input {
     width: 100%;
     padding: 0.6rem 0.8rem;
     border: 1px solid var(--thick-lines);
@@ -42,11 +42,20 @@
     text-align: right;
     }
 
-    .symbol,
+.symbol,
     .unit {
     color: var(--secondary-text-color);
     font-family: "IBM Plex Mono", ui-monospace, monospace;
     font-size: 0.9rem;
+}
+.params input::-webkit-outer-spin-button,
+.params input::-webkit-inner-spin-button {
+    appearance: none;
+    margin: 0;
+}
+
+.params input {
+    appearance: textfield;
 }
 .columns {
     display: flex;
@@ -61,6 +70,12 @@
 .right {
     width: 24rem;
     flex-shrink: 0;
+}
+.drawing {
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--thin-lines);
+    background: var(--graphics-color);
 }
 .sheet-foot {
     display: flex;
@@ -111,7 +126,7 @@
     font-size: 0.85rem;
 }
 
-/* надпись на «кнопке» приходит из CSS и зависит от того, раскрыта ли секция */
+/* надпись на кнопке */
 .folded-toggle {
     flex-shrink: 0;
     padding: 0.7rem 1.2rem;
@@ -134,4 +149,94 @@
     margin-top: var(--space-3);
     padding-top: var(--space-3);
     border-top: 1px solid var(--thin-lines);
+}
+
+/*правая колонка*/
+.hint {
+    margin: 0 0 var(--space-4);
+    color: var(--secondary-text-color);
+    line-height: 1.5;
+}
+
+.run {
+    width: 100%;
+    padding: 1rem;
+    border: none;
+    border-radius: 0;
+    background: var(--primary-text-color);
+    color: var(--primary-back-color);
+    font-family: inherit;
+    font-size: 1.1rem;
+    cursor: pointer;
+}
+
+.run:disabled {
+    background: var(--thick-lines);
+    cursor: progress;
+}
+
+.readout {
+    margin-top: var(--space-5);
+    padding: var(--space-4);
+    border: 1px solid var(--thick-lines);
+    background: var(--graphics-color);
+}
+
+.readout-cap {
+    color: var(--secondary-text-color);
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+}
+
+.readout-value {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    margin-top: var(--space-2);
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+    font-size: 3.5rem;
+    line-height: 1;
+}
+
+.readout-unit {
+    color: var(--secondary-text-color);
+    font-size: 1.1rem;
+}
+
+.cost {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.4rem var(--space-3);
+    margin: var(--space-4) 0 0;
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--thin-lines);
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 0.9rem;
+}
+
+.cost dt {
+    color: var(--secondary-text-color);
+}
+
+.cost dd {
+    margin: 0;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.failure {
+    margin-top: var(--space-4);
+    padding: var(--space-3);
+    border-left: 3px solid var(--accent-color);
+    color: var(--accent-color);
+    line-height: 1.5;
+}
+
+.session {
+    margin-top: var(--space-4);
+    color: var(--secondary-text-color);
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 0.8rem;
 }
