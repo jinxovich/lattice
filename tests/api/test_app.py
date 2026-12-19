@@ -7,7 +7,8 @@ import time
 import pytest
 from fastapi.testclient import TestClient
 
-from lattice.api.app import app
+from lattice.api import app as module
+from lattice.api.app import FieldMaps, RunResult, app
 from lattice.core import CaseSpec
 
 SMALL_MESH = {"mesh": {"resolution": 17}}
@@ -103,10 +104,52 @@ class TestJobs:
         assert repeat["result"]["blocks_to_criterion"] == first["result"]["blocks_to_criterion"]
 
     @pytest.mark.slow
+    def test_trajectory_carries_step_and_error_for_the_journal(self, client: TestClient) -> None:
+        """Журнал прыжков в протоколе строится из длины шага и локальной ошибки."""
+        job = wait_for(client, client.post("/runs", json=SMALL_MESH).json()["id"])
+        points = job["result"]["trajectory"]
+
+        assert all(point["step"] > 0 for point in points)
+        assert all(point["local_error"] >= 0 for point in points)
+
+    @pytest.mark.slow
+    def test_fields_match_the_mesh_and_mark_the_hole(self, client: TestClient) -> None:
+        """Карты бессмысленны без маски: ноль повреждённости в отверстии — не целый материал."""
+        job = wait_for(client, client.post("/runs", json=SMALL_MESH).json()["id"])
+        fields = job["result"]["fields"]
+        size = fields["resolution"]
+
+        for name in ("damage", "temperature", "material"):
+            assert len(fields[name]) == size
+            assert all(len(row) == size for row in fields[name])
+
+        assert min(min(row) for row in fields["material"]) == pytest.approx(0.0)
+        assert max(max(row) for row in fields["material"]) == pytest.approx(1.0)
+
+    def test_undetermined_lifetime_is_allowed_in_the_contract(self) -> None:
+        """Критерий не достигнут — движок отдаёт пустой ресурс, и ответ обязан его пережить."""
+        result = RunResult(
+            spec_hash="0" * 16,
+            blocks_to_criterion=None,
+            reached_criterion=False,
+            stop_reason="исчерпан лимит блоков",
+            block_evaluations=3,
+            rejected_steps=0,
+            seconds=0.1,
+            trajectory=[],
+            fields=FieldMaps(
+                resolution=1,
+                damage=[[0.0]],
+                temperature=[[293.15]],
+                material=[[1.0]],
+            ),
+        )
+
+        assert result.blocks_to_criterion is None
+
+    @pytest.mark.slow
     def test_failed_job_reports_error_instead_of_hanging(self, client: TestClient) -> None:
         """Поломка внутри расчёта не должна оставлять задачу вечно в состоянии «считаю»."""
-        from lattice.api import app as module
-
         store = module.JobStore(compute=lambda spec: 1 / 0)
         job = store.submit(CaseSpec.model_validate(SMALL_MESH))
         deadline = time.monotonic() + 10

@@ -169,6 +169,26 @@ export interface components {
             residual_stiffness: number;
         };
         /**
+         * FieldMaps
+         * @description Поля в конце расчёта, по узлам сетки: строки сверху вниз, столбцы слева направо.
+         *
+         *     Отдаются вместе с маской материала: без неё клиент не отличит узел внутри
+         *     отверстия от целого материала с нулевой повреждённостью.
+         */
+        FieldMaps: {
+            /** Resolution */
+            resolution: number;
+            /** Damage */
+            damage: number[][];
+            /** Temperature */
+            temperature: number[][];
+            /**
+             * Material
+             * @description 1 — тело, 0 — отверстие
+             */
+            material: number[][];
+        };
+        /**
          * Geometry
          * @description Прямоугольная пластина с центральным отверстием, плоское напряжённое состояние.
          *
@@ -347,12 +367,15 @@ export interface components {
         /**
          * RunResult
          * @description Результат расчёта.
+         *
+         *     ``blocks_to_criterion`` пуст, когда за отведённый бюджет критерий не достигнут:
+         *     это законный исход, а не сбой, и клиент обязан его показать словами.
          */
         RunResult: {
             /** Spec Hash */
             spec_hash: string;
             /** Blocks To Criterion */
-            blocks_to_criterion: number;
+            blocks_to_criterion: number | null;
             /** Reached Criterion */
             reached_criterion: boolean;
             /** Stop Reason */
@@ -365,10 +388,11 @@ export interface components {
             seconds: number;
             /** Trajectory */
             trajectory: components["schemas"]["TrajectoryPoint"][];
+            fields: components["schemas"]["FieldMaps"];
         };
         /**
          * TrajectoryPoint
-         * @description Одна принятая точка проката.
+         * @description Одна принятая точка проката — строка журнала прыжков.
          */
         TrajectoryPoint: {
             /**
@@ -386,6 +410,16 @@ export interface components {
              * @description Податливость относительно исходной
              */
             compliance_ratio: number;
+            /**
+             * Step
+             * @description Длина принятого прыжка, циклов
+             */
+            step: number;
+            /**
+             * Local Error
+             * @description Оценка локальной ошибки этого прыжка
+             */
+            local_error: number;
         };
         /** ValidationError */
         ValidationError: {

@@ -240,3 +240,135 @@
     font-family: "IBM Plex Mono", ui-monospace, monospace;
     font-size: 0.8rem;
 }
+
+.waiting {
+    margin-top: var(--space-3);
+    color: var(--secondary-text-color);
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+    font-size: 0.9rem;
+}
+
+/* кнопка-ссылка: второстепенное действие рядом с главным */
+.back {
+    padding: 0.8rem 1.2rem;
+    border: 1px solid var(--primary-text-color);
+    border-radius: 0;
+    background: transparent;
+    color: var(--primary-text-color);
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+.back:hover {
+    background: var(--primary-back-color);
+}
+
+.back.wide {
+    width: 100%;
+    margin-top: var(--space-4);
+}
+
+/*протокол расчёта*/
+.protocol-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-4);
+}
+
+.readouts {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    border: 1px solid var(--thick-lines);
+    background: var(--graphics-color);
+}
+
+.readout-cell {
+    padding: var(--space-4);
+    border-right: 1px solid var(--thin-lines);
+}
+
+.readout-cell:last-child {
+    border-right: none;
+}
+
+.readout-value.small {
+    font-size: 2.2rem;
+}
+
+.readout-note {
+    display: block;
+    margin-top: var(--space-2);
+    color: var(--secondary-text-color);
+    font-size: 0.9rem;
+}
+
+.curve {
+    width: 100%;
+    height: auto;
+}
+
+/* журнал прыжков: колонки фиксированы, числа выровнены по правому краю */
+.journal {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+    font-size: 0.9rem;
+    max-height: 30rem;
+    overflow-y: auto;
+    border: 1px solid var(--thin-lines);
+    background: var(--graphics-color);
+}
+
+.journal-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: var(--space-2);
+    padding: 0.55rem var(--space-3);
+    border-bottom: 1px solid var(--thin-lines);
+}
+
+.journal-row span {
+    text-align: right;
+}
+
+.journal-row:last-child {
+    border-bottom: none;
+}
+
+.journal-head {
+    position: sticky;
+    top: 0;
+    background: var(--primary-back-color);
+    color: var(--secondary-text-color);
+    font-size: 0.8rem;
+}
+
+.maps {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.map {
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--thick-lines);
+}
+
+.scale {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin-bottom: var(--space-3);
+    color: var(--secondary-text-color);
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 0.8rem;
+}
+
+.scale-step {
+    flex: 1;
+    height: 0.7rem;
+    border: 1px solid var(--thin-lines);
+}
