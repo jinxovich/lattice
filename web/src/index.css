@@ -1,0 +1,14 @@
+:root {
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--surrounding-color);
+  color: var(--primary-text-color);
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
+}

@@ -1,0 +1,374 @@
+.sheet {
+    max-width: 90rem;
+    margin: var(--space-5) auto;
+    padding: var(--space-5);
+    background: var(--primary-back-color);
+    border: 1px solid var(--thick-lines);
+    }
+
+.sheet h1 {
+    margin: 0 0 var(--space-5);
+    font-size: 2rem;
+    font-weight: 600;
+    border-bottom: 2px solid var(--primary-text-color);
+    padding-bottom: var(--space-3);
+    }
+
+.section-title {
+    margin: var(--space-5) 0 var(--space-3);
+    font-size: 1.3rem;
+    font-weight: 600;
+    border-bottom: 1px solid var(--primary-text-color);
+    padding-bottom: var(--space-2);
+    }
+
+.params {
+    display: grid;
+    grid-template-columns: 14rem 5rem 9rem 4rem;
+    gap: var(--space-3);
+    align-items: center;
+    }
+
+.params input {
+    width: 100%;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid var(--thick-lines);
+    border-radius: 0;
+    background: var(--graphics-color);
+    color: var(--primary-text-color);
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+    font-size: 1.2rem;
+    text-align: right;
+    }
+
+.symbol,
+    .unit {
+    color: var(--secondary-text-color);
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 0.9rem;
+}
+.params input::-webkit-outer-spin-button,
+.params input::-webkit-inner-spin-button {
+    appearance: none;
+    margin: 0;
+}
+
+.params input {
+    appearance: textfield;
+}
+.columns {
+    display: flex;
+    gap: var(--space-5);
+    align-items: flex-start;
+}
+
+.left {
+    flex: 1;
+}
+
+.right {
+    width: 24rem;
+    flex-shrink: 0;
+}
+.drawing {
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--thin-lines);
+    background: var(--graphics-color);
+}
+.sheet-foot {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin-top: var(--space-5);
+    padding-top: var(--space-3);
+    border-top: 2px solid var(--primary-text-color);
+    color: var(--secondary-text-color);
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 0.85rem;
+}
+/*контейнера для свернутых секций*/
+.folded {
+    margin-top: var(--space-3);
+    padding: var(--space-3);
+    border: 1px solid var(--thin-lines);
+    background: var(--graphics-color);
+}
+
+.folded summary {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    list-style: none;
+}
+
+.folded summary::-webkit-details-marker {
+    display: none;
+}
+
+/* заголовок и подпись друг под другом */
+.folded-head {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.folded-title {
+    font-weight: 600;
+}
+
+.folded-note {
+    color: var(--secondary-text-color);
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 0.85rem;
+}
+
+/* надпись на кнопке */
+.folded-toggle {
+    flex-shrink: 0;
+    padding: 0.7rem 1.2rem;
+    border: 1px solid var(--primary-text-color);
+    color: var(--primary-text-color);
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 0.85rem;
+}
+
+.folded-toggle::after {
+    content: "раскрыть";
+}
+
+.folded[open] .folded-toggle::after {
+    content: "свернуть";
+}
+
+/* содержимое раскрытой секции */
+.folded-body {
+    margin-top: var(--space-3);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--thin-lines);
+}
+
+/*правая колонка*/
+.hint {
+    margin: 0 0 var(--space-4);
+    color: var(--secondary-text-color);
+    line-height: 1.5;
+}
+
+.run {
+    width: 100%;
+    padding: 1rem;
+    border: none;
+    border-radius: 0;
+    background: var(--primary-text-color);
+    color: var(--primary-back-color);
+    font-family: inherit;
+    font-size: 1.1rem;
+    cursor: pointer;
+}
+
+.run:disabled {
+    background: var(--thick-lines);
+    cursor: progress;
+}
+
+.readout {
+    margin-top: var(--space-5);
+    padding: var(--space-4);
+    border: 1px solid var(--thick-lines);
+    background: var(--graphics-color);
+}
+
+.readout-cap {
+    color: var(--secondary-text-color);
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+}
+
+.readout-value {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    margin-top: var(--space-2);
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+    font-size: 3.5rem;
+    line-height: 1;
+}
+
+.readout-unit {
+    color: var(--secondary-text-color);
+    font-size: 1.1rem;
+}
+
+.cost {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.4rem var(--space-3);
+    margin: var(--space-4) 0 0;
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--thin-lines);
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 0.9rem;
+}
+
+.cost dt {
+    color: var(--secondary-text-color);
+}
+
+.cost dd {
+    margin: 0;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.failure {
+    margin-top: var(--space-4);
+    padding: var(--space-3);
+    border-left: 3px solid var(--accent-color);
+    color: var(--accent-color);
+    line-height: 1.5;
+}
+
+.session {
+    margin-top: var(--space-4);
+    color: var(--secondary-text-color);
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 0.8rem;
+}
+
+.waiting {
+    margin-top: var(--space-3);
+    color: var(--secondary-text-color);
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+    font-size: 0.9rem;
+}
+
+/* кнопка-ссылка: второстепенное действие рядом с главным */
+.back {
+    padding: 0.8rem 1.2rem;
+    border: 1px solid var(--primary-text-color);
+    border-radius: 0;
+    background: transparent;
+    color: var(--primary-text-color);
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+.back:hover {
+    background: var(--primary-back-color);
+}
+
+.back.wide {
+    width: 100%;
+    margin-top: var(--space-4);
+}
+
+/*протокол расчёта*/
+.protocol-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-4);
+}
+
+.readouts {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    border: 1px solid var(--thick-lines);
+    background: var(--graphics-color);
+}
+
+.readout-cell {
+    padding: var(--space-4);
+    border-right: 1px solid var(--thin-lines);
+}
+
+.readout-cell:last-child {
+    border-right: none;
+}
+
+.readout-value.small {
+    font-size: 2.2rem;
+}
+
+.readout-note {
+    display: block;
+    margin-top: var(--space-2);
+    color: var(--secondary-text-color);
+    font-size: 0.9rem;
+}
+
+.curve {
+    width: 100%;
+    height: auto;
+}
+
+/* журнал прыжков: колонки фиксированы, числа выровнены по правому краю */
+.journal {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+    font-size: 0.9rem;
+    max-height: 30rem;
+    overflow-y: auto;
+    border: 1px solid var(--thin-lines);
+    background: var(--graphics-color);
+}
+
+.journal-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: var(--space-2);
+    padding: 0.55rem var(--space-3);
+    border-bottom: 1px solid var(--thin-lines);
+}
+
+.journal-row span {
+    text-align: right;
+}
+
+.journal-row:last-child {
+    border-bottom: none;
+}
+
+.journal-head {
+    position: sticky;
+    top: 0;
+    background: var(--primary-back-color);
+    color: var(--secondary-text-color);
+    font-size: 0.8rem;
+}
+
+.maps {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.map {
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--thick-lines);
+}
+
+.scale {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin-bottom: var(--space-3);
+    color: var(--secondary-text-color);
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 0.8rem;
+}
+
+.scale-step {
+    flex: 1;
+    height: 0.7rem;
+    border: 1px solid var(--thin-lines);
+}
